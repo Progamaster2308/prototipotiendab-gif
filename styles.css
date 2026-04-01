@@ -1,0 +1,403 @@
+/*
+  prototipo-tienda — Tema inspirado en Amazon (e-commerce):
+  barra oscura #131A22, fondo #EAEDED, CTA amarilla #FFD814, precios/azul enlace #007185.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #eaeded;
+  --surface: #ffffff;
+  --header-bg: #131a22;
+  --header-accent: #232f3e;
+  --text: #0f1111;
+  --muted: #565959;
+  --link: #007185;
+  --cta: #ffd814;
+  --cta-hover: #f7ca00;
+  --cta-text: #0f1111;
+  --accent-soft: #fff4c2;
+  --danger: #cc0c39;
+  --border-soft: #d5d9d9;
+  --shadow: 0 2px 4px rgba(15, 17, 17, 0.12);
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  background: linear-gradient(180deg, var(--header-accent) 0%, var(--header-bg) 100%);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-mark {
+  display: block;
+  flex-shrink: 0;
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+/* Iconos del nav: forzar lectura clara sobre barra oscura */
+.site-header .nav-ico {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+.nav-link.subtle .nav-ico {
+  opacity: 0.55;
+}
+
+.nav-main {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+/* Botones tipo franja Amazon — borde tenue sobre oscuro */
+.nav-link {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  padding: 0.35rem 0.6rem;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.nav-link.subtle {
+  border-color: transparent;
+  color: #c8c8c8;
+  background: transparent;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  border-color: var(--cta);
+  color: #fff;
+  box-shadow: 0 0 0 1px var(--cta);
+}
+
+.main {
+  flex: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+  width: 100%;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.view-confirm {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.hint-muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.grid-productos {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.card-producto {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-producto .card-thumb {
+  margin: 0;
+  background: #fff;
+  line-height: 0;
+}
+
+.card-producto .card-thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 1;
+}
+
+.card-producto h3,
+.card-producto .precio,
+.card-producto .btn-add {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.card-producto .btn-add {
+  margin: 0 1rem 1rem;
+}
+
+.card-producto h3 {
+  margin: 0;
+  padding-top: 0.25rem;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.precio {
+  color: var(--link);
+  font-weight: 700;
+}
+
+/* “Añadir” secundario, borde clásico marketplace */
+.btn-add {
+  margin-top: auto;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.75rem;
+  border: 1px solid #fcd200;
+  background: linear-gradient(180deg, #ffe994 0%, #ffd814 100%);
+  cursor: pointer;
+  border-radius: 16px;
+  color: var(--cta-text);
+  font-weight: 600;
+}
+
+.btn-add:hover {
+  background: linear-gradient(180deg, #fff5a0 0%, var(--cta-hover) 100%);
+  border-color: #f0b800;
+  color: var(--cta-text);
+}
+
+.lista-carrito {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.item-carrito {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.item-carrito__thumb {
+  grid-row: 1;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #fff;
+}
+
+.item-carrito__name {
+  min-width: 0;
+}
+
+.item-carrito__price {
+  font-size: 0.9rem;
+  color: var(--link);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.item-carrito .remove {
+  white-space: nowrap;
+}
+
+.item-carrito button.remove {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.empty-msg {
+  color: var(--muted);
+}
+
+.carrito-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--border-soft);
+}
+
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 24px;
+  padding: 0.55rem 1rem;
+}
+
+/* CTA principal estilo “Comprar ya” Amazon */
+.btn-primary {
+  background: linear-gradient(180deg, #ffe994 0%, var(--cta) 100%);
+  color: var(--cta-text);
+  border: 1px solid #fcd200;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  box-shadow: 0 2px 4px rgba(213, 217, 217, 0.5);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #fff7c2 0%, var(--cta-hover) 100%);
+  filter: none;
+}
+
+.btn-ico {
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.btn-ico--muted {
+  opacity: 0.65;
+}
+
+/* Botón poco visible a propósito */
+.btn-ghost {
+  background: transparent;
+  color: #6a7373;
+  border: 1px solid #c7cccc;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 8px;
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--link);
+  text-decoration: underline;
+  padding: 0.25rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.form-checkout label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.form-checkout input {
+  width: 100%;
+  max-width: 400px;
+  padding: 0.45rem;
+  margin-top: 0.25rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  font: inherit;
+  background: #fff;
+}
+
+.form-checkout input:focus {
+  border-color: var(--link);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 113, 133, 0.2);
+}
+
+.form-error {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.site-footer {
+  padding: 0.75rem 1rem;
+  background: var(--header-bg);
+  color: #ccc;
+  border-top: 3px solid var(--header-accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.subtle-btn {
+  border: none;
+  background: transparent;
+  color: #9fa5ad;
+  font-size: 0.7rem;
+  cursor: pointer;
+  text-decoration: underline;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.site-footer .footer-ico {
+  filter: brightness(0) invert(0.75);
+  opacity: 0.85;
+  vertical-align: middle;
+}
+
+@media (max-width: 480px) {
+  .grid-productos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
